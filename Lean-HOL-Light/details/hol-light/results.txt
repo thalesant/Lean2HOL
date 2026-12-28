@@ -1,0 +1,82 @@
+|- forall k a s. INFINITE k /\ s <_c k ==> a INSERT s <_c k
+|- forall k l b.
+       INFINITE k /\
+       woset l /\
+       fld l = k /\
+       (forall i. i IN b <=> i IN k /\ {x | l x i} <_c k)
+       ==> k <=_c b
+|- forall k.
+       INFINITE k /\
+       (forall j f.
+            j SUBSET k /\
+            j <_c k /\
+            (forall i. i IN j ==> f i SUBSET k /\ f i <_c k)
+            ==> UNIONS (IMAGE f j) <_c k)
+       ==> (exists b e.
+                b SUBSET k /\
+                (forall i. i IN b ==> e i SUBSET k /\ e i <_c k) /\
+                (forall s.
+                     s SUBSET k /\ s <_c k
+                     ==> (exists i. i IN b /\ s SUBSET e i)))
+|- forall k.
+       INFINITE k /\
+       (forall s. s SUBSET k /\ s <_c k ==> {t | t SUBSET s} <_c k) /\
+       (forall j f.
+            j SUBSET k /\
+            j <_c k /\
+            (forall i. i IN j ==> f i SUBSET k /\ f i <_c k)
+            ==> UNIONS (IMAGE f j) <_c k)
+       ==> oc_small k <=_c k
+|- forall k.
+       oc_sizes k
+       ==> (forall n. oc_small (k (SUC n)) <=_c k (SUC n) DIFF k n)
+|- forall b. exists r. forall x n. x IN b n ==> x IN b (r x) /\ r x <= n
+|- forall k.
+       (forall i j. i <= j ==> k i SUBSET k j)
+       ==> (forall m n x.
+                x IN k (SUC m) DIFF k m /\ x IN k (SUC n) DIFF k n ==> m = n)
+|- forall k b.
+       (forall i j. i <= j ==> k i SUBSET k j) /\
+       (forall n. b n <=_c k (SUC n) DIFF k n)
+       ==> (exists c.
+                (forall n s. s IN b n ==> c s IN k (SUC n)) /\
+                (forall n m s t. s IN b n /\ t IN b m /\ c s = c t ==> s = t))
+|- forall k.
+       oc_sizes k
+       ==> (exists c.
+                (forall n s. s IN oc_small (k (SUC n)) ==> c s IN k (SUC n)) /\
+                (forall n m s t.
+                     s IN oc_small (k (SUC n)) /\
+                     t IN oc_small (k (SUC m)) /\
+                     c s = c t
+                     ==> s = t))
+|- forall b c.
+       (forall n m s t. s IN b n /\ t IN b m /\ c s = c t ==> s = t)
+       ==> WF (oc_mem b c)
+|- forall b c s.
+       s IN b /\ (forall x. x IN s ==> oc_stage b c x) ==> oc_stage b c (c s)
+|- forall b c.
+       (forall n m s t. s IN b n /\ t IN b m /\ c s = c t ==> s = t)
+       ==> (forall n s.
+                s IN b n /\ (forall z. z IN s ==> oc_stage (b n) c z)
+                ==> oc_stage (b n) c (c s) /\
+                    (forall x. oc_mem b c x (c s) <=> x IN s))
+|- forall k.
+       oc_sizes k
+       ==> (exists c.
+                (forall n s. s IN oc_small (k (SUC n)) ==> c s IN k (SUC n)) /\
+                (forall n m s t.
+                     s IN oc_small (k (SUC n)) /\
+                     t IN oc_small (k (SUC m)) /\
+                     c s = c t
+                     ==> s = t) /\
+                WF (oc_mem (\i. oc_small (k (SUC i))) c) /\
+                (forall n s.
+                     s IN oc_small (k (SUC n)) /\
+                     (forall z.
+                          z IN s ==> oc_stage (oc_small (k (SUC n))) c z)
+                     ==> oc_stage (oc_small (k (SUC n))) c (c s) /\
+                         (forall x.
+                              oc_mem (\i. oc_small (k (SUC i))) c x (c s) <=>
+                              x IN s)))
+PASS stock axiom check

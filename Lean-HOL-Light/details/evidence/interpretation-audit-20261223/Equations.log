@@ -1,0 +1,387 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean +leanprover/lean4:v4.36.0 Equations.lean
+axiom Classical.choice.{u} : {α : Sort u} → Nonempty α → α
+axiom propext : ∀ {a b : Prop}, Iff a b → @Eq Prop a b
+axiom Quot.sound.{u} : ∀ {α : Sort u} {r : α → α → Prop} {a b : α},
+  r a b → @Eq (@Quot α r) (@Quot.mk α r a) (@Quot.mk α r b)
+inductive Nonempty.{u} : Sort u → Prop
+number of parameters: 1
+constructors:
+Nonempty.intro : ∀ {α : Sort u} (val : α), Nonempty α
+structure Iff (a b : Prop) : Prop
+number of parameters: 2
+fields:
+  Iff.mp : a → b
+  Iff.mpr : b → a
+constructor:
+  Iff.intro {a b : Prop} (mp : a → b) (mpr : b → a) : Iff a b
+inductive Nat : Type
+number of parameters: 0
+constructors:
+Nat.zero : Nat
+Nat.succ : Nat → Nat
+@[reducible] def Nat.casesOn.{u} : {motive : Nat → Sort u} →
+  (t : Nat) → motive Nat.zero → ((n : Nat) → motive n.succ) → motive t :=
+fun {motive} t zero succ => @Nat.rec motive zero (fun n n_ih => succ n) t
+@[reducible] def Bool.casesOn.{u} : {motive : Bool → Sort u} → (t : Bool) → motive false → motive true → motive t :=
+fun {motive} t false true => @Bool.rec motive false true t
+@[reducible] def PSigma.casesOn.{u_1, u, v} : {α : Sort u} →
+  {β : α → Sort v} →
+    {motive : @PSigma α β → Sort u_1} →
+      (t : @PSigma α β) → ((fst : α) → (snd : β fst) → motive (@PSigma.mk α β fst snd)) → motive t :=
+fun {α} {β} {motive} t mk => @PSigma.rec α β motive (fun fst snd => mk fst snd) t
+@[reducible] protected def Nat.brecOn.{u} : {motive : Nat → Sort u} →
+  (t : Nat) → ((t : Nat) → @Nat.below motive t → motive t) → motive t :=
+fun {motive} t F_1 => (@Nat.brecOn.go motive t F_1).1
+@[reducible] protected def Nat.brecOn.go.{u} : {motive : Nat → Sort u} →
+  (t : Nat) → ((t : Nat) → @Nat.below motive t → motive t) → PProd (motive t) (@Nat.below motive t) :=
+fun {motive} t F_1 =>
+  @Nat.rec (fun t => PProd (motive t) (@Nat.below motive t))
+    (@PProd.mk (motive Nat.zero) PUnit (F_1 Nat.zero PUnit.unit) PUnit.unit)
+    (fun n n_ih => @PProd.mk (motive n.succ) (PProd (motive n) (@Nat.below motive n)) (F_1 n.succ n_ih) n_ih) t
+@[reducible] protected def Nat.below.{u} : {motive : Nat → Sort u} → Nat → Sort (max 1 u) :=
+fun {motive} t => @Nat.rec (fun t => Sort (max 1 u)) PUnit (fun n n_ih => PProd (motive n) n_ih) t
+protected inductive Nat.le : Nat → Nat → Prop
+number of parameters: 1
+constructors:
+Nat.le.refl : ∀ {n : Nat}, n.le n
+Nat.le.step : ∀ {n m : Nat}, n.le m → n.le m.succ
+@[implicit_reducible] protected def Nat.lt : Nat → Nat → Prop :=
+fun n m => n.succ.le m
+@[implicit_reducible] def Nat.pred : Nat → Nat :=
+fun x => Nat.pow.match_1 (fun x => Nat) x (fun _ => @OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) fun a => a
+@[instance_reducible] def instLTNat : LT Nat :=
+@LT.mk Nat Nat.lt
+@[instance_reducible] def instLENat : LE Nat :=
+@LE.mk Nat Nat.le
+@[instance_reducible] def instOfNatNat : (n : Nat) → OfNat Nat n :=
+fun n => @OfNat.mk Nat n n
+@[instance_reducible] def instHAdd.{u_1} : {α : Type u_1} → [Add α] → HAdd α α α :=
+fun {α} [inst : Add α] => @HAdd.mk α α α fun a b => @Add.add α inst a b
+@[instance_reducible] def instAddNat : Add Nat :=
+@Add.mk Nat Nat.add
+@[instance_reducible] def instHSub.{u_1} : {α : Type u_1} → [Sub α] → HSub α α α :=
+fun {α} [inst : Sub α] => @HSub.mk α α α fun a b => @Sub.sub α inst a b
+@[instance_reducible] def instSubNat : Sub Nat :=
+@Sub.mk Nat Nat.sub
+@[instance_reducible] def instHMul.{u_1} : {α : Type u_1} → [Mul α] → HMul α α α :=
+fun {α} [inst : Mul α] => @HMul.mk α α α fun a b => @Mul.mul α inst a b
+@[instance_reducible] def instMulNat : Mul Nat :=
+@Mul.mk Nat Nat.mul
+@[instance_reducible] def instHDiv.{u_1} : {α : Type u_1} → [Div α] → HDiv α α α :=
+fun {α} [inst : Div α] => @HDiv.mk α α α fun a b => @Div.div α inst a b
+@[instance_reducible] def Nat.instDiv : Div Nat :=
+@Div.mk Nat Nat.div
+@[instance_reducible] def instHMod.{u_1} : {α : Type u_1} → [Mod α] → HMod α α α :=
+fun {α} [inst : Mod α] => @HMod.mk α α α fun a b => @Mod.mod α inst a b
+@[instance_reducible] def Nat.instMod : Mod Nat :=
+@Mod.mk Nat Nat.mod
+@[instance_reducible] protected def Nat.add : Nat → Nat → Nat :=
+fun x x_1 => @Nat.brecOn (fun x => Nat → Nat) x_1 Nat.add._f x
+@[reducible] def Nat.add._f : (x : Nat) → @Nat.below (fun x => Nat → Nat) x → Nat → Nat :=
+fun x f x_1 =>
+  Nat.add.match_1 (fun x x_2 => @Nat.below (fun x => Nat → Nat) x_2 → Nat) x_1 x (fun a x => a)
+    (fun a b x => (x.1 a).succ) f
+@[instance_reducible] def Nat.add.match_1.{u_1} : (motive : Nat → Nat → Sort u_1) →
+  (x x_1 : Nat) → ((a : Nat) → motive a Nat.zero) → ((a b : Nat) → motive a b.succ) → motive x x_1 :=
+fun motive x x_1 h_1 h_2 => @Nat.casesOn (fun x_2 => motive x x_2) x_1 (h_1 x) fun n => h_2 x n
+@[instance_reducible] protected def Nat.mul : Nat → Nat → Nat :=
+fun x x_1 => @Nat.brecOn (fun x => Nat → Nat) x_1 Nat.mul._f x
+@[reducible] def Nat.mul._f : (x : Nat) → @Nat.below (fun x => Nat → Nat) x → Nat → Nat :=
+fun x f x_1 =>
+  Nat.mul.match_1 (fun x x_2 => @Nat.below (fun x => Nat → Nat) x_2 → Nat) x_1 x
+    (fun x x_2 => @OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (fun a b x => (x.1 a).add a) f
+@[instance_reducible] def Nat.mul.match_1.{u_1} : (motive : Nat → Nat → Sort u_1) →
+  (x x_1 : Nat) →
+    ((x : Nat) → motive x (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) →
+      ((a b : Nat) → motive a b.succ) → motive x x_1 :=
+fun motive x x_1 h_1 h_2 => @Nat.casesOn (fun x_2 => motive x x_2) x_1 (h_1 x) fun n => h_2 x n
+@[instance_reducible] protected def Nat.sub : Nat → Nat → Nat :=
+fun x x_1 => @Nat.brecOn (fun x => Nat → Nat) x_1 Nat.sub._f x
+@[reducible] def Nat.sub._f : (x : Nat) → @Nat.below (fun x => Nat → Nat) x → Nat → Nat :=
+fun x f x_1 =>
+  Nat.mul.match_1 (fun x x_2 => @Nat.below (fun x => Nat → Nat) x_2 → Nat) x_1 x (fun a x => a)
+    (fun a b x => (x.1 a).pred) f
+protected def Nat.pow : Nat → Nat → Nat :=
+fun m x => @Nat.brecOn (fun x => Nat) x (Nat.pow._f m)
+@[reducible] def Nat.pow._f : Nat → (x : Nat) → @Nat.below (fun x => Nat) x → Nat :=
+fun m x f =>
+  Nat.pow.match_1 (fun x => @Nat.below (fun x => Nat) x → Nat) x
+    (fun _ x => @OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (fun n x => Nat.mul x.1 m) f
+@[instance_reducible] def Nat.pow.match_1.{u_1} : (motive : Nat → Sort u_1) →
+  (x : Nat) →
+    (Unit → motive (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) →
+      ((n : Nat) → motive n.succ) → motive x :=
+fun motive x h_1 h_2 => @Nat.casesOn (fun x => motive x) x (h_1 Unit.unit) fun n => h_2 n
+def Nat.beq : Nat → Nat → Bool :=
+fun x x_1 => @Nat.brecOn (fun x => Nat → Bool) x Nat.beq._f x_1
+@[reducible] def Nat.beq._f : (x : Nat) → @Nat.below (fun x => Nat → Bool) x → Nat → Bool :=
+fun x f x_1 =>
+  Nat.beq.match_1 (fun x x_2 => @Nat.below (fun x => Nat → Bool) x → Bool) x x_1 (fun _ x => true) (fun n x => false)
+    (fun n x => false) (fun n m x => x.1 m) f
+@[instance_reducible] def Nat.beq.match_1.{u_1} : (motive : Nat → Nat → Sort u_1) →
+  (x x_1 : Nat) →
+    (Unit → motive Nat.zero Nat.zero) →
+      ((n : Nat) → motive Nat.zero n.succ) →
+        ((n : Nat) → motive n.succ Nat.zero) → ((n m : Nat) → motive n.succ m.succ) → motive x x_1 :=
+fun motive x x_1 h_1 h_2 h_3 h_4 =>
+  @Nat.casesOn (fun x => motive x x_1) x (@Nat.casesOn (fun x => motive Nat.zero x) x_1 (h_1 Unit.unit) fun n => h_2 n)
+    fun n => @Nat.casesOn (fun x => motive n.succ x) x_1 (h_3 n) fun n_1 => h_4 n n_1
+def Nat.ble : Nat → Nat → Bool :=
+fun x x_1 => @Nat.brecOn (fun x => Nat → Bool) x Nat.ble._f x_1
+@[reducible] def Nat.ble._f : (x : Nat) → @Nat.below (fun x => Nat → Bool) x → Nat → Bool :=
+fun x f x_1 =>
+  Nat.ble.match_1 (fun x x_2 => @Nat.below (fun x => Nat → Bool) x → Bool) x x_1 (fun x x_2 => true) (fun n x => false)
+    (fun n m x => x.1 m) f
+@[instance_reducible] def Nat.ble.match_1.{u_1} : (motive : Nat → Nat → Sort u_1) →
+  (x x_1 : Nat) →
+    ((x : Nat) → motive Nat.zero x) →
+      ((n : Nat) → motive n.succ Nat.zero) → ((n m : Nat) → motive n.succ m.succ) → motive x x_1 :=
+fun motive x x_1 h_1 h_2 h_3 =>
+  @Nat.casesOn (fun x => motive x x_1) x (h_1 x_1) fun n =>
+    @Nat.casesOn (fun x => motive n.succ x) x_1 (h_2 n) fun n_1 => h_3 n n_1
+class Decidable (p : Prop) : Type
+number of parameters: 1
+fields:
+  Decidable.decide : Bool
+  Decidable.reflects_decide : (@decide p self).Reflects p
+constructor:
+  Decidable.intro {p : Prop} (decide : Bool) (reflects_decide : decide.Reflects p) : Decidable p
+@[implicit_reducible] def Decidable.decide : (p : Prop) → [self : Decidable p] → Bool :=
+fun p [self : Decidable p] => self.1
+@[reducible] def Bool.Reflects : Bool → Prop → Prop :=
+fun x x_1 => Bool.Reflects.match_1 (fun x x_2 => Prop) x x_1 (fun p => Not p) fun p => p
+@[instance_reducible] def Bool.Reflects.match_1.{u_1} : (motive : Bool → Prop → Sort u_1) →
+  (x : Bool) → (x_1 : Prop) → ((p : Prop) → motive false p) → ((p : Prop) → motive true p) → motive x x_1 :=
+fun motive x x_1 h_1 h_2 => @Bool.casesOn (fun x => motive x x_1) x (h_1 x_1) (h_2 x_1)
+@[implicit_reducible] def ite.{u} : {α : Sort u} → (c : Prop) → [h : Decidable c] → α → α → α :=
+fun {α} c [h : Decidable c] t e => @dite α c h (fun x => t) fun x => e
+@[implicit_reducible] def dite.{u} : {α : Sort u} → (c : Prop) → [h : Decidable c] → (c → α) → (Not c → α) → α :=
+fun {α} c [h : Decidable c] t e => @Bool.casesOn (fun x => x.Reflects c → α) (@decide c h) e t ⋯
+@[instance_reducible] def Nat.decLe : (n m : Nat) → Decidable (@LE.le Nat instLENat n m) :=
+fun n m => @Decidable.intro (@LE.le Nat instLENat n m) (n.ble m) ⋯
+@[instance_reducible] def Nat.decLt : (n m : Nat) → Decidable (@LT.lt Nat instLTNat n m) :=
+fun n m => n.succ.decLe m
+@[irreducible] protected def Nat.div : Nat → Nat → Nat :=
+fun x y =>
+  @dite Nat (@LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) y)
+    (Nat.decLt (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) y) (fun hy => Nat.div.go y hy x.succ x ⋯)
+    fun x => @OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))
+def Nat.div.go : (y : Nat) →
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) y →
+    (fuel x : Nat) → @LT.lt Nat instLTNat x fuel → Nat :=
+fun y hy fuel x hfuel =>
+  @Nat.brecOn (fun fuel => (x : Nat) → @LT.lt Nat instLTNat x fuel → Nat) fuel (Nat.div.go._f y hy) x hfuel
+@[reducible] def Nat.div.go._f : (y : Nat) →
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) y →
+    (fuel : Nat) →
+      @Nat.below (fun fuel => (x : Nat) → @LT.lt Nat instLTNat x fuel → Nat) fuel →
+        (x : Nat) → @LT.lt Nat instLTNat x fuel → Nat :=
+fun y hy fuel f x hfuel =>
+  Nat.div.go.match_1 x
+    (fun fuel hfuel => @Nat.below (fun fuel => (x : Nat) → @LT.lt Nat instLTNat x fuel → Nat) fuel → Nat) fuel hfuel
+    (fun fuel hfuel x_1 =>
+      @dite Nat (@LE.le Nat instLENat y x) (y.decLe x)
+        (fun h =>
+          @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+            (x_1.1 (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) x y) ⋯)
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        fun x => @OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+    f
+@[instance_reducible] def Nat.div.go.match_1.{u_1} : (x : Nat) →
+  (motive : (fuel : Nat) → @LT.lt Nat instLTNat x fuel → Sort u_1) →
+    (fuel : Nat) →
+      (hfuel : @LT.lt Nat instLTNat x fuel) →
+        ((fuel : Nat) → (hfuel : @LT.lt Nat instLTNat x fuel.succ) → motive fuel.succ hfuel) → motive fuel hfuel :=
+fun x motive fuel hfuel h_1 =>
+  @Nat.casesOn (fun x_1 => (hfuel : @LT.lt Nat instLTNat x x_1) → motive x_1 hfuel) fuel
+    (fun hfuel => @False.elim (motive Nat.zero hfuel) ⋯) (fun n hfuel => h_1 n hfuel) hfuel
+protected def Nat.mod : Nat → Nat → Nat :=
+fun x x_1 =>
+  Nat.mod.match_1 (fun x x_2 => Nat) x x_1 (fun x => @OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+    fun n n_1 h m => @ite Nat (@LE.le Nat instLENat m n) (m.decLe n) (n.modCore m) n
+@[instance_reducible] def Nat.mod.match_1.{u_1} : (motive : Nat → Nat → Sort u_1) →
+  (x x_1 : Nat) →
+    ((x : Nat) → motive (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) x) →
+      ((n n_1 : Nat) → (h : @Eq Nat n n_1.succ) → (m : Nat) → motive (@namedPattern Nat n n_1.succ h) m) →
+        motive x x_1 :=
+fun motive x x_1 h_1 h_2 => @Nat.casesOn (fun x => motive x x_1) x (h_1 x_1) fun n => h_2 n.succ n ⋯ x_1
+@[irreducible] protected def Nat.modCore : Nat → Nat → Nat :=
+fun x y =>
+  @dite Nat (@LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) y)
+    (Nat.decLt (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) y) (fun hy => Nat.modCore.go y hy x.succ x ⋯)
+    fun x_1 => x
+def Nat.modCore.go : (y : Nat) →
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) y →
+    (fuel x : Nat) → @LT.lt Nat instLTNat x fuel → Nat :=
+fun y hy fuel x hfuel =>
+  @Nat.brecOn (fun fuel => (x : Nat) → @LT.lt Nat instLTNat x fuel → Nat) fuel (Nat.modCore.go._f y hy) x hfuel
+@[reducible] def Nat.modCore.go._f : (y : Nat) →
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) y →
+    (fuel : Nat) →
+      @Nat.below (fun fuel => (x : Nat) → @LT.lt Nat instLTNat x fuel → Nat) fuel →
+        (x : Nat) → @LT.lt Nat instLTNat x fuel → Nat :=
+fun y hy fuel f x hfuel =>
+  Nat.div.go.match_1 x
+    (fun fuel hfuel => @Nat.below (fun fuel => (x : Nat) → @LT.lt Nat instLTNat x fuel → Nat) fuel → Nat) fuel hfuel
+    (fun fuel hfuel x_1 =>
+      @dite Nat (@LE.le Nat instLENat y x) (y.decLe x)
+        (fun h => x_1.1 (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) x y) ⋯) fun x_2 => x)
+    f
+@[implicit_reducible] def InvImage.{u, v} : {α : Sort u} → {β : Sort v} → (β → β → Prop) → (α → β) → α → α → Prop :=
+fun {α} {β} r f a₁ a₂ => r (f a₁) (f a₂)
+@[implicit_reducible] def WellFounded.Nat.fix.{u, v} : {α : Sort u} →
+  {motive : α → Sort v} →
+    (h : α → Nat) →
+      ((x : α) → ((y : α) → @InvImage α Nat (fun x1 x2 => @LT.lt Nat instLTNat x1 x2) h y x → motive y) → motive x) →
+        (x : α) → motive x :=
+fun {α} {motive} h F x =>
+  @WellFounded.Nat.fix.go α motive h F
+    (WellFounded.Nat.eager
+      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (h x)
+        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    x ⋯
+@[implicit_reducible] def WellFounded.Nat.fix.go.{u, v} : {α : Sort u} →
+  {motive : α → Sort v} →
+    (h : α → Nat) →
+      ((x : α) → ((y : α) → @InvImage α Nat (fun x1 x2 => @LT.lt Nat instLTNat x1 x2) h y x → motive y) → motive x) →
+        (fuel : Nat) → (x : α) → @LT.lt Nat instLTNat (h x) fuel → motive x :=
+fun {α} {motive} h F fuel =>
+  @Nat.rec (fun x => (x_1 : α) → @LT.lt Nat instLTNat (h x_1) x → motive x_1) (fun x hfuel => @False.elim (motive x) ⋯)
+    (fun x ih x_1 hfuel => F x_1 fun y hy => ih y ⋯) fuel
+@[implicit_reducible] def WellFounded.Nat.eager : Nat → Nat :=
+fun n => @ite Nat (@Eq Bool (n.beq n) true) (instDecidableEqBool (n.beq n) true) n n
+@[irreducible] def Nat.gcd : Nat → Nat → Nat :=
+fun m n => Nat.gcd._unary (@PSigma.mk Nat (fun m => Nat) m n)
+def Nat.gcd._unary : (@PSigma Nat fun m => Nat) → Nat :=
+@WellFounded.Nat.fix (@PSigma Nat fun m => Nat) (fun _x => Nat)
+  (fun x => @PSigma.casesOn Nat (fun m => Nat) (fun _x => Nat) x fun m n => m) fun _x a =>
+  @PSigma.casesOn Nat (fun m => Nat)
+    (fun _x =>
+      ((y : @PSigma Nat fun m => Nat) →
+          @InvImage (@PSigma Nat fun m => Nat) Nat (fun x1 x2 => @LT.lt Nat instLTNat x1 x2)
+              (fun x => @PSigma.casesOn Nat (fun m => Nat) (fun _x => Nat) x fun m n => m) y _x →
+            Nat) →
+        Nat)
+    _x
+    (fun m n a =>
+      @dite Nat (@Eq Nat m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        (instDecidableEqNat m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) (fun h => n) fun h =>
+        a (@PSigma.mk Nat (fun m => Nat) (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) n m) m) ⋯)
+    a
+@[irreducible] def Nat.bitwise : (Bool → Bool → Bool) → Nat → Nat → Nat :=
+fun f n m => Nat.bitwise._unary f (@PSigma.mk Nat (fun n => Nat) n m)
+def Nat.bitwise._unary : (Bool → Bool → Bool) → (@PSigma Nat fun n => Nat) → Nat :=
+fun f =>
+  @WellFounded.Nat.fix (@PSigma Nat fun n => Nat) (fun _x => Nat)
+    (fun x => @PSigma.casesOn Nat (fun n => Nat) (fun _x => Nat) x fun n m => n) fun _x a =>
+    @PSigma.casesOn Nat (fun n => Nat)
+      (fun _x =>
+        ((y : @PSigma Nat fun n => Nat) →
+            @InvImage (@PSigma Nat fun n => Nat) Nat (fun x1 x2 => @LT.lt Nat instLTNat x1 x2)
+                (fun x => @PSigma.casesOn Nat (fun n => Nat) (fun _x => Nat) x fun n m => n) y _x →
+              Nat) →
+          Nat)
+      _x
+      (fun n m a =>
+        @dite Nat (@Eq Nat n (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          (instDecidableEqNat n (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          (fun h =>
+            @dite Nat (@Eq Bool (f false true) true) (instDecidableEqBool (f false true) true) (fun h => m) fun h =>
+              @OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+          fun h =>
+          @dite Nat (@Eq Nat m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+            (instDecidableEqNat m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+            (fun h =>
+              @dite Nat (@Eq Bool (f true false) true) (instDecidableEqBool (f true false) true) (fun h => n) fun h =>
+                @OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+            fun h_1 =>
+            let n' :=
+              @HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) n
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)));
+            let m' :=
+              @HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) m
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)));
+            let b₁ :=
+              @Eq Nat
+                (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) n
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)));
+            let b₂ :=
+              @Eq Nat
+                (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) m
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)));
+            let r := a (@PSigma.mk Nat (fun n => Nat) n' m') ⋯;
+            @dite Nat
+              (@Eq Bool
+                (f
+                  (@decide b₁
+                    (instDecidableEqNat
+                      (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) n
+                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (@decide b₂
+                    (instDecidableEqNat
+                      (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) m
+                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                true)
+              (instDecidableEqBool
+                (f
+                  (@decide b₁
+                    (instDecidableEqNat
+                      (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) n
+                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (@decide b₂
+                    (instDecidableEqNat
+                      (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) m
+                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                true)
+              (fun h =>
+                @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) r r)
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              fun h => @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) r r)
+      a
+@[implicit_reducible] def Bool.and : Bool → Bool → Bool :=
+fun x y => @Bool.rec (fun x => Bool) false y x
+@[implicit_reducible] def Bool.or : Bool → Bool → Bool :=
+fun x y => @Bool.rec (fun x => Bool) y true x
+@[implicit_reducible] def Bool.not : Bool → Bool :=
+fun x => @Bool.rec (fun x => Bool) true false x
+@[implicit_reducible] def bne.{u} : {α : Type u} → [BEq α] → α → α → Bool :=
+fun {α} [inst : BEq α] a b => (@BEq.beq α inst a b).not
+@[instance_reducible] def instBEqOfDecidableEq.{u_1} : {α : Type u_1} → [DecidableEq α] → BEq α :=
+fun {α} [inst : DecidableEq α] => @BEq.mk α fun a b => @decide (@Eq α a b) (inst a b)
+def Nat.land : Nat → Nat → Nat :=
+Nat.bitwise and
+def Nat.lor : Nat → Nat → Nat :=
+Nat.bitwise or
+def Nat.xor : Nat → Nat → Nat :=
+Nat.bitwise (@bne Bool (@instBEqOfDecidableEq Bool instDecidableEqBool))
+@[implicit_reducible] def Nat.shiftLeft : Nat → Nat → Nat :=
+fun x x_1 => @Nat.brecOn (fun x => Nat → Nat) x_1 Nat.shiftLeft._f x
+@[reducible] def Nat.shiftLeft._f : (x : Nat) → @Nat.below (fun x => Nat → Nat) x → Nat → Nat :=
+fun x f x_1 =>
+  Nat.shiftLeft.match_1 (fun x x_2 => @Nat.below (fun x => Nat → Nat) x_2 → Nat) x_1 x (fun n x => n)
+    (fun n m x =>
+      x.1
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) n))
+    f
+@[instance_reducible] def Nat.shiftLeft.match_1.{u_1} : (motive : Nat → Nat → Sort u_1) →
+  (x x_1 : Nat) →
+    ((n : Nat) → motive n (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) →
+      ((n m : Nat) → motive n m.succ) → motive x x_1 :=
+fun motive x x_1 h_1 h_2 => @Nat.casesOn (fun x_2 => motive x x_2) x_1 (h_1 x) fun n => h_2 x n
+@[implicit_reducible] def Nat.shiftRight : Nat → Nat → Nat :=
+fun x x_1 => @Nat.brecOn (fun x => Nat → Nat) x_1 Nat.shiftRight._f x
+@[reducible] def Nat.shiftRight._f : (x : Nat) → @Nat.below (fun x => Nat → Nat) x → Nat → Nat :=
+fun x f x_1 =>
+  Nat.shiftLeft.match_1 (fun x x_2 => @Nat.below (fun x => Nat → Nat) x_2 → Nat) x_1 x (fun n x => n)
+    (fun n m x =>
+      @HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) (x.1 n)
+        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    f

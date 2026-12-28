@@ -1,0 +1,42 @@
+let LH_ENUM_NODUP = prove
+ (`!xs:A list. PAIRWISE (\i j. ~(i = j)) (lh_enum xs)`,
+  GEN_TAC THEN REWRITE_TAC[LH_ENUM] THEN SPEC_TAC(`LENGTH (xs:A list)`,`n:num`) THEN
+  INDUCT_TAC THEN ASM_REWRITE_TAC[list_of_seq; PAIRWISE_APPEND; PAIRWISE; ALL;
+    GSYM ALLPAIRS_MEM; MEM; I_THM] THEN
+  REWRITE_TAC[MEM_EXISTS_EL; LENGTH_LIST_OF_SEQ] THEN
+  MESON_TAC[EL_LIST_OF_SEQ; I_THM; LT_REFL]);;
+
+let LH_ROW_NODUP = prove
+ (`!vs. PAIRWISE (\x y. ~(x = y)) (lh_rows vs)`,
+  GEN_TAC THEN REWRITE_TAC[LH_ROWS] THEN
+  SUBGOAL_THEN `PAIRWISE (\i j. ~(i = j)) (lh_enum (vs:lh_view list))` MP_TAC THENL
+   [REWRITE_TAC[LH_ENUM_NODUP]; ALL_TAC] THEN
+  SPEC_TAC(`lh_enum (vs:lh_view list)`,`xs:num list`) THEN
+  REWRITE_TAC[LH_CONCAT_MAP] THEN LIST_INDUCT_TAC THEN REWRITE_TAC[PAIRWISE; ITLIST;
+    PAIRWISE_APPEND; PAIRWISE_MAP; PAIR_EQ; GSYM ALLPAIRS_MEM; MEM_MAP] THEN
+  REWRITE_TAC[LH_ENUM_NODUP; GSYM LH_CONCAT_MAP; LH_MEM_FLAT; MEM_MAP; GSYM ALL_MEM] THEN
+  RULE_ASSUM_TAC(REWRITE_RULE[GSYM LH_CONCAT_MAP]) THEN ASM_MESON_TAC[PAIR_EQ]);;
+
+let LH_DISTINCT_EL = prove
+ (`!xs:A list. PAIRWISE (\x y. ~(x = y)) xs ==>
+      !i j. i < LENGTH xs /\ j < LENGTH xs /\ EL i xs = EL j xs ==> i = j`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[LENGTH; PAIRWISE; CONJUNCT1 LT; GSYM ALL_MEM] THEN
+  STRIP_TAC THEN GEN_REWRITE_TAC I [LH_FORALL_INDEX] THEN CONJ_TAC THENL
+   [ALL_TAC; GEN_TAC] THEN GEN_REWRITE_TAC I [LH_FORALL_INDEX] THEN
+  ASM_REWRITE_TAC[LT_SUC; EL; HD; TL; SUC_INJ] THEN ASM_MESON_TAC[MEM_EL]);;
+
+let LH_ROW_UNIQUE = prove
+ (`!vs i j z u. lh_row_at vs i z j /\ lh_row_at vs i u j ==> z = u`,
+  REWRITE_TAC[LH_ROW_AT] THEN MESON_TAC[LH_DISTINCT_EL; LH_ROW_NODUP]);;
+
+let LH_ROW_EXISTS = prove
+ (`!vs i j. i < LENGTH vs /\ j < LENGTH (lh_ctors (lh_spec (EL i vs))) ==>
+     ?z. lh_row_at vs i z j`,
+  REPEAT STRIP_TAC THEN SUBGOAL_THEN `MEM (i:num,j:num) (lh_rows vs)` MP_TAC THENL
+   [REWRITE_TAC[LH_ROWS; LH_MEM_FLAT; MEM_MAP; LH_MEM_ENUM; PAIR_EQ] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[LH_ROW_AT; MEM_EXISTS_EL] THEN MESON_TAC[]]);;
+
+let LH_METHOD_SLOT = prove
+ (`!vs i k j. lh_row_at vs i k j ==> k < lh_width vs /\
+    lh_width vs - SUC (LENGTH vs + k) = LENGTH (lh_rows vs) - SUC k`,
+  REWRITE_TAC[LH_ROW_AT; LH_WIDTH] THEN REPEAT STRIP_TAC THEN ASM_ARITH_TAC);;

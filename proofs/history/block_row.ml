@@ -1,0 +1,35 @@
+let LH_EXPANDED_ROW = prove
+ (`!k:num->A->bool w e m r cap fs ks hits wide vs packs out xs d z.
+    oc_sizes k /\ lh_live k e w /\ lh_indexed e /\
+    lh_install e m r cap fs ks hits wide vs packs out /\
+    lh_walk_fields k w r (\j. lh_star k) (lh_pars (HD fs)) xs d /\ z IN lh_row_range vs
+    ==> let ps = lh_pars (HD fs) and h = lh_height (HD fs) in
+        let v = lh_expanded_table k w e m r cap wide ps h vs in
+        let code = lh_expanded_code k w e m r cap wide ps h vs d in
+        let exp = APPEND e (lh_permit r (lh_headers m wide)) in
+        let pick = lh_pick_row e exp m r cap wide ps h vs in
+        let slots = FST (lh_at_row vs pick z) and ev = lh_eval k v r in
+        let fields = lh_fields (EL (lh_row_tag vs z) (lh_ctors (EL (lh_row_index vs z) wide))) in
+        !x. x IN lh_choices k ev d slots ==>
+          let b = code o lh_port_target k ev d slots 0 x in
+          lh_wired k ev d slots 0 x b /\
+          (!ys. lh_actual_fields k ev d slots 0 x b ys <=>
+             lh_match_given k slots x ys /\ ?u. lh_walk_fields k v r d fields ys u)`,
+  REWRITE_TAC[LET_DEF; LET_END_DEF] THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC(ISPECL [`k:num->A->bool`;`w:lh_symbol->A list->A`;`e:lh_item list`;`m:num`;
+    `r:num->num`;`cap:num`;`fs:lh_family list`;`ks:lh_instance list`;`hits:lh_hit list`;
+    `wide:lh_family list`;`vs:lh_view list`;`packs:lh_pack list`;`out:lh_item list`;
+    `xs:A list`;`d:num->A`] LH_BLOCK_PARAMETERS) THEN
+  ASM_REWRITE_TAC[LET_DEF; LET_END_DEF] THEN STRIP_TAC THEN
+  FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [REWRITE_RULE[LET_DEF; LET_END_DEF] LH_INSTALL]) THEN
+  MP_TAC(SPECL [`e:lh_item list`;`APPEND e (lh_permit r (lh_headers m wide))`;`m:num`;
+    `r:num->num`;`cap:num`;`wide:lh_family list`;`lh_pars (HD fs)`;`lh_height (HD fs)`;
+    `vs:lh_view list`;`z:num`] LH_CHOSEN_TRACE) THEN
+  ANTS_TAC THENL [ASM_MESON_TAC[LH_WIDE_ORDER]; ALL_TAC] THEN
+  REWRITE_TAC[LET_DEF; LET_END_DEF] THEN DISCH_TAC THEN
+  GEN_TAC THEN DISCH_TAC THEN MATCH_MP_TAC (REWRITE_RULE[LET_DEF; LET_END_DEF] LH_ROW_REALIZED) THEN
+  MAP_EVERY EXISTS_TAC [`e:lh_item list`;`APPEND e (lh_permit r (lh_headers m wide))`;
+    `m:num`;`cap:num`;`wide:lh_family list`;`lh_pars (HD fs)`;`lh_height (HD fs)`;
+    `lh_row_index vs z`;`lh_results (lh_row_ctor vs z)`;`lh_row_shapes vs z`;
+    `SND (lh_at_row vs (lh_pick_row e (APPEND e (lh_permit r (lh_headers m wide)))
+      m r cap wide (lh_pars (HD fs)) (lh_height (HD fs)) vs) z)`] THEN ASM_REWRITE_TAC[]);;

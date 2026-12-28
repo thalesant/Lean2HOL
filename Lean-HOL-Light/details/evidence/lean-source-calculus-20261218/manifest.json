@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-18",
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "command": "lean <input>",
+  "scope": "Lean reference examples only",
+  "hashes": "SHA-256 of UTF-8 with CRLF normalized to LF",
+  "log": "checks.log",
+  "log_sha256": "04090edd91582e38d17e2ed3b4fe5d64db26ba21c2c35b6d98e09d66a35dc1ef",
+  "cases": [
+    {
+      "input": "evidence/lean-source-calculus-20261218/Ideal.lean",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "diagnostic_or_result": "IdealAudit.Tree.rec_1",
+      "sha256": "8da2c6713ae0c77d9a5ca273fe1212250b416778eac0c051d082a7aa23a648a3",
+      "original_input": "docs/evidence/lean-source-calculus-20261218/Ideal.lean"
+    },
+    {
+      "input": "evidence/lean-source-calculus-20261218/Projection.lean",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "diagnostic_or_result": "def IdealAudit.get",
+      "sha256": "9fa351946b3af68b10179ee43cf9db6fdfbe3419eb65ebf9e59dd273313e22bc",
+      "original_input": "docs/evidence/lean-source-calculus-20261218/Projection.lean"
+    },
+    {
+      "input": "evidence/lean-source-calculus-20261218/HiddenIndex.lean",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "diagnostic_or_result": "Type mismatch",
+      "sha256": "807b8c16528485586133c9ced6594f2c0fb4cafdae73ccf0a789c02972932faa",
+      "original_input": "docs/evidence/lean-source-calculus-20261218/HiddenIndex.lean"
+    },
+    {
+      "input": "evidence/lean-source-calculus-20261218/LocalParameter.lean",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "diagnostic_or_result": "parameters cannot contain local variables",
+      "sha256": "0eb2ee00950827865a71c659c821cdb8ea3058ee0bdc2bb9086f16a217de839b",
+      "original_input": "docs/evidence/lean-source-calculus-20261218/LocalParameter.lean"
+    },
+    {
+      "input": "evidence/lean-source-calculus-20261218/ProofProjection.lean",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "diagnostic_or_result": "invalid projection",
+      "sha256": "5d940bf26d65652e6bf17eec000114706f5434ea7d692f1e47d4d5f885748071",
+      "original_input": "docs/evidence/lean-source-calculus-20261218/ProofProjection.lean"
+    },
+    {
+      "input": "evidence/cases/coverage_scope/Positive.lean",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "diagnostic_or_result": "CoverageScope.Token.rec",
+      "sha256": "1506c66fd77b7bec7571807c0213a866e00ede5c2cc374dbc0827aec31adcd30",
+      "original_input": "lean/test/spec_audit/coverage_scope/Positive.lean"
+    },
+    {
+      "input": "evidence/cases/coverage_scope/NegativeArrow.lean",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "diagnostic_or_result": "non positive occurrence",
+      "sha256": "81561e7a678d513e2f39e922a6b0f316f4820cab0133e36379a0f86d40a7c06f",
+      "original_input": "lean/test/spec_audit/coverage_scope/NegativeArrow.lean"
+    },
+    {
+      "input": "evidence/cases/coverage_scope/DoubleNegative.lean",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "diagnostic_or_result": "non positive occurrence",
+      "sha256": "392c24783cfe7536615010d66d4569d28f145f7ecc298ce34068e504e4e882cb",
+      "original_input": "lean/test/spec_audit/coverage_scope/DoubleNegative.lean"
+    },
+    {
+      "input": "evidence/cases/coverage_scope/NegativeContainer.lean",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "diagnostic_or_result": "non positive occurrence",
+      "sha256": "d11d3bae167fb85c1b1bac9977d26cdd7068cf90fa1514d55ffa4442873514c1",
+      "original_input": "lean/test/spec_audit/coverage_scope/NegativeContainer.lean"
+    },
+    {
+      "input": "evidence/cases/coverage_scope/UnknownOperator.lean",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "diagnostic_or_result": "non valid occurrence",
+      "sha256": "270b9b13b1f3b77b145892372f23009c6019f965fb8b3ebee9a1be418360dd0c",
+      "original_input": "lean/test/spec_audit/coverage_scope/UnknownOperator.lean"
+    },
+    {
+      "input": "evidence/cases/coverage_scope/U4Negative.lean",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "diagnostic_or_result": "parameters cannot contain local variables",
+      "sha256": "469aaf9d9320577ca309047405cd91cdf8279e2137c732253ce201fedd4c7c5a",
+      "original_input": "lean/test/spec_audit/coverage_scope/U4Negative.lean"
+    },
+    {
+      "input": "evidence/cases/coverage_scope/Q1Negative.lean",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "diagnostic_or_result": "same universe",
+      "sha256": "f1484c3e40bb09d47f463da28c7875ce567065aa647c432cd5fe93419c2b7449",
+      "original_input": "lean/test/spec_audit/coverage_scope/Q1Negative.lean"
+    },
+    {
+      "input": "evidence/cases/guard_examples/Positive.lean",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "diagnostic_or_result": "GuardExamples.UnitProof.rec",
+      "sha256": "248aa7548fcb72086973fc05ce2e86a1bae5f8d8a9581fd8fc3c337aa216d77e",
+      "original_input": "lean/test/spec_audit/guard_examples/Positive.lean"
+    },
+    {
+      "input": "evidence/cases/guard_examples/NonemptyLarge.lean",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "diagnostic_or_result": "Type mismatch",
+      "sha256": "bb1a1e5a53258095256babc5a0b2b12c069fc53595a63d7036c30473c16b0f77",
+      "original_input": "lean/test/spec_audit/guard_examples/NonemptyLarge.lean"
+    },
+    {
+      "input": "evidence/cases/guard_examples/TwoConstructorLarge.lean",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "diagnostic_or_result": "Type mismatch",
+      "sha256": "c90f73c96979a2bac99e69764c33c04d7a63a13ba4a528603966adf6e17f8069",
+      "original_input": "lean/test/spec_audit/guard_examples/TwoConstructorLarge.lean"
+    },
+    {
+      "input": "evidence/mutual-restoration-20261212/Discovery.lean",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "diagnostic_or_result": "'Discovery.separate_cons' does not depend on any axioms",
+      "sha256": "503791ead967ea7c29a6b2acb145f45fda940800d66316113cf618f6ba876e57",
+      "original_input": "docs/evidence/mutual-restoration-20261212/Discovery.lean"
+    },
+    {
+      "input": "evidence/mutual-frontier-20261213/Frontier.lean",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "diagnostic_or_result": "Frontier.Composite originals=1 auxiliary=6 positions=7",
+      "sha256": "d5cc31b7755f2974c8ad9922ff20d89b341bc1ea02f5ae0c000fac1c9eb88c87",
+      "original_input": "docs/evidence/mutual-frontier-20261213/Frontier.lean"
+    }
+  ],
+  "note": "Input paths relative to the extracted handoff. Original input paths are the labels in the log. Hashes refer to LF bytes."
+}

@@ -1,0 +1,46 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+lean +leanprover/lean4:v4.36.0 HeadSteps.lean
+Exit 0
+LoopK.rec.{u} {motive : LoopK → Sort u} (step : (a : choose LoopK) → motive a → motive ⋯) (t : LoopK) : motive t
+LoopEta.rec.{u} {motive : LoopEta → Sort u} (step : (a : viaPack LoopEta) → motive a → motive ⋯) (t : LoopEta) :
+  motive t
+
+lean +leanprover/lean4:v4.36.0 Indexed.lean
+Exit 0
+Tag.rec.{u} {motive : (a : Prop) → Tag a → Sort u} (mk : (P : Prop) → motive P ⋯) {a✝ : Prop} (t : Tag a✝) : motive a✝ t
+
+lean +leanprover/lean4:v4.36.0 Blocked.lean
+Exit 1
+Tag.rec.{u} {motive : (a : Prop) → Tag a → Sort u} (mk : (P : Prop) → motive P ⋯) {a✝ : Prop} (t : Tag a✝) : motive a✝ t
+Blocked.lean:10:0: error: (kernel) arg #1 of 'LoopTag.step' contains a non valid occurrence of the datatypes being declared
+
+lean +leanprover/lean4:v4.36.0 Dependent.lean
+Exit 0
+Branch.rec {P : Prop} {motive : (a : Nat) → Branch P a → Prop} (leaf : ∀ (a : P), motive 0 ⋯)
+  (node :
+    ∀ (n : Nat) (a : ∀ (a : Fin n) (b : Fin (↑a + 1)), Branch P (n + ↑b)),
+      (∀ (a_1 : Fin n) (b : Fin (↑a_1 + 1)), motive (n + ↑b) ⋯) → motive (n + 1) ⋯)
+  {a✝ : Nat} (t : Branch P a✝) : motive a✝ t
+Outer.rec {motive_1 : Outer → Prop} {motive_2 : (a : Nat) → Branch Outer a → Prop}
+  (intro : ∀ (a : Branch Outer 1), motive_2 1 a → motive_1 ⋯) (leaf : ∀ (a : Outer), motive_1 a → motive_2 0 ⋯)
+  (node :
+    ∀ (n : Nat) (a : ∀ (a : Fin n) (b : Fin (↑a + 1)), Branch Outer (n + ↑b)),
+      (∀ (a_1 : Fin n) (b : Fin (↑a_1 + 1)), motive_2 (n + ↑b) ⋯) → motive_2 (n + 1) ⋯)
+  (t : Outer) : motive_1 t
+
+lean +leanprover/lean4:v4.36.0 Shared.lean
+Exit 0
+T.rec {B : Prop} {motive_1 : T B → Prop} {motive_2 : C (T B) → Prop} {motive_3 : D (T B) → Prop}
+  {motive_4 : A (D (T B)) → Prop} {motive_5 : E (D (T B)) → Prop} {motive_6 : Wrap E (D (T B)) → Prop}
+  (start : ∀ (a : B), motive_1 ⋯) (viaC : ∀ (a : C (T B)), motive_2 a → motive_1 ⋯)
+  (viaA : ∀ (a : A (D (T B))), motive_4 a → motive_1 ⋯) (viaWrap : ∀ (a : Wrap E (D (T B))), motive_6 a → motive_1 ⋯) :
+  (∀ (a : A (D (T B))), motive_4 a → motive_2 ⋯) →
+    ∀ (base : ∀ (a : T B), motive_1 a → motive_3 ⋯),
+      (∀ (a : C (T B)), motive_2 a → motive_3 ⋯) →
+        ∀ (viaE : ∀ (a : E (D (T B))), motive_5 a → motive_3 ⋯),
+          (∀ (a : D (T B)), motive_3 a → motive_4 ⋯) →
+            ∀ (fromE : ∀ (a : E (D (T B))), motive_5 a → motive_4 ⋯)
+              (fromA : ∀ (a : U) (a_1 : A (D (T B))), motive_4 a_1 → motive_5 ⋯)
+              (mk : ∀ (a : E (D (T B))), motive_5 a → motive_6 ⋯) (t : T B), motive_1 t
+'generated' depends on axioms: [U]

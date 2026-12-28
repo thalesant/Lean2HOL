@@ -1,0 +1,17 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean +leanprover/lean4:v4.36.0 Specialize.lean
+ViaProof.rec {b : Prop} {motive_1 : ViaProof b → Prop} {motive_2 : Chain (ViaProof b) → Prop}
+  (start : ∀ (a : b), motive_1 ⋯) (next : ∀ (a : _root_.read (Chain (ViaProof b)) ⋯), motive_2 a → motive_1 ⋯)
+  (base : ∀ (a : ViaProof b), motive_1 a → motive_2 ⋯) (step : ∀ (a : Chain (ViaProof b)), motive_2 a → motive_2 ⋯)
+  (t : ViaProof b) : motive_1 t
+'viaProof' does not depend on any axioms
+Later.rec {A : Type} {B : A → Type} {motive_1 : Later A B → Prop}
+  {motive_2 : (a : A) → Earlier A B (Later A B) a → Prop}
+  (intro : ∀ (a : A) (a_1 : Earlier A B (Later A B) a), motive_2 a a_1 → motive_1 ⋯)
+  (base : ∀ (a : A) (a_1 : Later A B), motive_1 a_1 → motive_2 a ⋯)
+  (step :
+    ∀ (a : A) (f : B a → A) (a_1 : ∀ (u : B a), Earlier A B (Later A B) (f u)),
+      (∀ (u : B a), motive_2 (f u) ⋯) → motive_2 a ⋯)
+  (t : Later A B) : motive_1 t
+'allInputs' does not depend on any axioms
+'noInputs' does not depend on any axioms

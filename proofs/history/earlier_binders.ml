@@ -1,0 +1,18 @@
+let LH_EARLIER_BINDERS = prove
+ (`!e m r cap fs ps h ks hits wide vs gs us qs f a.
+    lh_block_sources e /\ lh_expansion e m r cap fs ps h ks hits wide vs /\
+    MEM (lh_nested gs us qs) ks /\ MEM f gs /\ MEM a (lh_ctors f)
+    ==> lh_binders (lh_fields a)`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN `lh_listed e f` MP_TAC THENL
+   [FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I
+     [REWRITE_RULE[LET_DEF; LET_END_DEF; GSYM ALL_MEM] LH_EXPANSION]) THEN
+    FIRST_ASSUM(fun a -> FIRST_ASSUM(fun b -> MP_TAC(MATCH_MP a b))) THEN
+    REWRITE_TAC[LH_COPY_GUARDS] THEN STRIP_TAC THEN
+    REWRITE_TAC[LH_LISTED] THEN ASM_MESON_TAC[];
+    DISCH_TAC THEN FIRST_ASSUM(fun a -> FIRST_ASSUM(fun b ->
+      MP_TAC(MATCH_MP (GEN_REWRITE_RULE I [LH_BLOCK_SOURCES] a) b))) THEN
+    DISCH_THEN(REPEAT_TCL CHOOSE_THEN STRIP_ASSUME_TAC) THEN
+    FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o GEN_REWRITE_RULE I
+      [REWRITE_RULE[LET_DEF; LET_END_DEF] LH_INSTALL]) THEN
+    MATCH_MP_TAC LH_FIELD_BINDERS THEN ASM_MESON_TAC[]]);;

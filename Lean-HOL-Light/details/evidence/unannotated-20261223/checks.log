@@ -1,0 +1,114 @@
+lean +leanprover/lean4:v4.36.0 --version
+Exit 0
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+lean +leanprover/lean4:v4.36.0 Conversion.lean
+Exit 0
+Loop.rec.{u} {motive : Loop → Sort u} (roll : (a : Loop) → motive a → motive ⋯) (t : Loop) : motive t
+theorem viaFin : Loop → False :=
+fun h =>
+  let a := Fin.last (omega h);
+  let b := a;
+  let c := b;
+  Nat.lt_irrefl (omega h) c.isLt
+'viaFin' does not depend on any axioms
+'noLoop' does not depend on any axioms
+'unfolds' does not depend on any axioms
+def Growth.grow : Loop → Nat :=
+fun h =>
+  have d := fun x =>
+    have y := x;
+    have f := y;
+    (f x).succ;
+  have a := d;
+  have b := a;
+  d b
+'Growth.grow' does not depend on any axioms
+'accFin' does not depend on any axioms
+'noAcc' does not depend on any axioms
+
+lean +leanprover/lean4:v4.36.0 Fields.lean
+Exit 0
+Tree.rec.{u} {motive_1 : Tree → Sort u} {motive_2 : Fan Tree → Sort u} (leaf : motive_1 Tree.leaf)
+  (branch : (a : Fan Tree) → motive_2 a → motive_1 (Tree.branch a))
+  (hold : (a : (b : Bool) → Dom b → Tree) → ((b : Bool) → (a_1 : Dom b) → motive_1 (a b a_1)) → motive_2 (Fan.hold a))
+  (t : Tree) : motive_1 t
+'fromMixed' does not depend on any axioms
+'get_eq' does not depend on any axioms
+
+lean +leanprover/lean4:v4.36.0 Vacant.lean
+Exit 0
+T.rec {B : Prop} {motive_1 : T B → Prop} {motive_2 : C (T B) → Prop} {motive_3 : D (T B) → Prop}
+  {motive_4 : Live (D (T B)) → Prop} {motive_5 : (a : Empty) → Vac (D (T B)) a → Prop}
+  {motive_6 : Wrap Live (D (T B)) → Prop} {motive_7 : WrapVac Vac (D (T B)) → Prop} (base : ∀ (a : B), motive_1 ⋯)
+  (viaC : ∀ (a : C (T B)), motive_2 a → motive_1 ⋯) (direct : ∀ (a : Live (D (T B))), motive_4 a → motive_1 ⋯)
+  (indirect : ∀ (a : Wrap Live (D (T B))), motive_6 a → motive_1 ⋯)
+  (viaVac : ∀ (a : WrapVac Vac (D (T B))), motive_7 a → motive_1 ⋯)
+  (step : ∀ (a : Live (D (T B))), motive_4 a → motive_2 ⋯) (start : ∀ (a : T B), motive_1 a → motive_3 ⋯)
+  (loop : ∀ (a : C (T B)), motive_2 a → motive_3 ⋯) :
+  (∀ (a : D (T B)), motive_3 a → motive_4 ⋯) →
+    ∀ (via : ∀ (i : Empty) (a : Vac (D (T B)) i), motive_5 i a → motive_4 ⋯)
+      (back : ∀ (i : Empty) (a : Live (D (T B))), motive_4 a → motive_5 i ⋯)
+      (mk : ∀ (a : Live (D (T B))), motive_4 a → motive_6 ⋯),
+      (∀ (i : Empty) (a : Vac (D (T B)) i), motive_5 i a → motive_7 ⋯) → ∀ (t : T B), motive_1 t
+'generated' does not depend on any axioms
+
+lean +leanprover/lean4:v4.37.0-rc1 --version
+Exit 0
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+
+lean +leanprover/lean4:v4.37.0-rc1 Conversion.lean
+Exit 0
+Loop.rec.{u} {motive : Loop → Sort u} (roll : (a : Loop) → motive a → motive ⋯) (t : Loop) : motive t
+theorem viaFin : Loop → False :=
+fun h =>
+  let a := Fin.last (omega h);
+  let b := a;
+  let c := b;
+  Nat.lt_irrefl (omega h) c.isLt
+'viaFin' does not depend on any axioms
+'noLoop' does not depend on any axioms
+'unfolds' does not depend on any axioms
+def Growth.grow : Loop → Nat :=
+fun h =>
+  have d := fun x =>
+    have y := x;
+    have f := y;
+    (f x).succ;
+  have a := d;
+  have b := a;
+  d b
+'Growth.grow' does not depend on any axioms
+'accFin' does not depend on any axioms
+'noAcc' does not depend on any axioms
+
+lean +leanprover/lean4:v4.37.0-rc1 Fields.lean
+Exit 0
+Tree.rec.{u} {motive_1 : Tree → Sort u} {motive_2 : Fan Tree → Sort u} (leaf : motive_1 Tree.leaf)
+  (branch : (a : Fan Tree) → motive_2 a → motive_1 (Tree.branch a))
+  (hold : (a : (b : Bool) → Dom b → Tree) → ((b : Bool) → (a_1 : Dom b) → motive_1 (a b a_1)) → motive_2 (Fan.hold a))
+  (t : Tree) : motive_1 t
+'fromMixed' does not depend on any axioms
+'get_eq' does not depend on any axioms
+
+lean +leanprover/lean4:v4.37.0-rc1 Vacant.lean
+Exit 0
+T.rec {B : Prop} {motive_1 : T B → Prop} {motive_2 : C (T B) → Prop} {motive_3 : D (T B) → Prop}
+  {motive_4 : Live (D (T B)) → Prop} {motive_5 : (a : Empty) → Vac (D (T B)) a → Prop}
+  {motive_6 : Wrap Live (D (T B)) → Prop} {motive_7 : WrapVac Vac (D (T B)) → Prop} (base : ∀ (a : B), motive_1 ⋯)
+  (viaC : ∀ (a : C (T B)), motive_2 a → motive_1 ⋯) (direct : ∀ (a : Live (D (T B))), motive_4 a → motive_1 ⋯)
+  (indirect : ∀ (a : Wrap Live (D (T B))), motive_6 a → motive_1 ⋯)
+  (viaVac : ∀ (a : WrapVac Vac (D (T B))), motive_7 a → motive_1 ⋯)
+  (step : ∀ (a : Live (D (T B))), motive_4 a → motive_2 ⋯) (start : ∀ (a : T B), motive_1 a → motive_3 ⋯)
+  (loop : ∀ (a : C (T B)), motive_2 a → motive_3 ⋯) :
+  (∀ (a : D (T B)), motive_3 a → motive_4 ⋯) →
+    ∀ (via : ∀ (i : Empty) (a : Vac (D (T B)) i), motive_5 i a → motive_4 ⋯)
+      (back : ∀ (i : Empty) (a : Live (D (T B))), motive_4 a → motive_5 i ⋯)
+      (mk : ∀ (a : Live (D (T B))), motive_4 a → motive_6 ⋯),
+      (∀ (i : Empty) (a : Vac (D (T B)) i), motive_5 i a → motive_7 ⋯) → ∀ (t : T B), motive_1 t
+'generated' does not depend on any axioms
+
+python check.py
+Dependent products 114 and sections 266
+Mixed, empty and proof-valued branches. Distinct empty product codes.
+Checked 64 candidate tuples, both original least solutions and rejected a wrong shared component

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Keep the supplied archive byte-for-byte identical to its SHA256SUMS.txt.
+Lean-HOL-Light/** -text
+docs/*.pdf binary

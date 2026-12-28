@@ -1,0 +1,20 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+$ lean +leanprover/lean4:v4.36.0 docs/evidence/fixed-prefix-20261224/Prefix.lean
+PrefixAudit.Good.rec.{u} {n : Nat} {motive_1 : Good n → Sort u} {motive_2 : (a : Nat) → Slot Nat n (Good n) a → Sort u}
+  (node : (k : Nat) → (z : Slot Nat n (Good n) k) → motive_2 k z → motive_1 (Good.node n k z)) (mk : motive_2 0 Slot.mk)
+  (t : Good n) : motive_1 t
+docs/evidence/fixed-prefix-20261224/Prefix.lean:32:0: error: (kernel) application type mismatch
+  Slot Nat false
+argument has type
+  Bool
+but function has type
+  Nat → Type → Nat → Type
+docs/evidence/fixed-prefix-20261224/Prefix.lean:35:0: error: (kernel) invalid nested inductive datatype 'PrefixAudit.Slot', nested inductive datatypes parameters cannot contain local variables.
+exit 1
+
+$ lean +leanprover/lean4:v4.36.0 docs/evidence/fixed-prefix-20261224/Occurrences.lean
+PrefixAudit.Uniform.node (A : Type) (x : (fun _ => Nat) (Uniform A)) : Uniform A
+docs/evidence/fixed-prefix-20261224/Occurrences.lean:23:0: error: (kernel) invalid occurrence of datatype 'PrefixAudit.Changed' being declared: it must be applied to the parameters and universe levels of the mutual declaration
+docs/evidence/fixed-prefix-20261224/Occurrences.lean:31:0: error: (kernel) unknown constant 'PrefixAudit.NeedsHeader'
+exit 1

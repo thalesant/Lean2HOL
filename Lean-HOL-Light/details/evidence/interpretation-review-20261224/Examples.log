@@ -1,0 +1,9 @@
+Review.BigIndex.rec.{u} {motive : (a : Type 1) → BigIndex a → Sort u}
+  (put : (a : Nat → Bool) → motive Type (BigIndex.put a)) {a✝ : Type 1} (t : BigIndex a✝) : motive a✝ t
+'Review.zeroPlus' does not depend on any axioms
+Review.Iter.rec.{u} {motive_1 : Iter → Sort u} {motive_2 : List (List Iter) → Sort u} {motive_3 : List Iter → Sort u}
+  (leaf : motive_1 Iter.leaf) (node : (a : List (List Iter)) → motive_2 a → motive_1 (Iter.node a)) (nil : motive_2 [])
+  (cons : (head : List Iter) → (tail : List (List Iter)) → motive_3 head → motive_2 tail → motive_2 (head :: tail)) :
+  motive_3 [] →
+    ((head : Iter) → (tail : List Iter) → motive_1 head → motive_3 tail → motive_3 (head :: tail)) →
+      (t : Iter) → motive_1 t

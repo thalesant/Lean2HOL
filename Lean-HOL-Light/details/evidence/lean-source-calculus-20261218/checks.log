@@ -1,0 +1,445 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+$ lean docs/evidence/lean-source-calculus-20261218/Ideal.lean
+IdealAudit.Tree.rec.{u} {α : Type} {motive_1 : (a : Nat) → Tree α a → Sort u}
+  {motive_2 : (a : Nat) → (a_1 : Bool) → Forest α a a_1 → Sort u} {motive_3 : List (Forest α 0 true) → Sort u}
+  (leaf : (a : α) → motive_1 0 (Tree.leaf a))
+  (node : (n : Nat) → (a : List (Forest α 0 true)) → motive_3 a → motive_1 (n + 1) (Tree.node n a))
+  (empty : motive_2 0 false Forest.empty)
+  (cons : {n : Nat} → (a : Tree α n) → motive_1 n a → motive_2 n true (Forest.cons a)) (nil : motive_3 []) :
+  ((head : Forest α 0 true) →
+      (tail : List (Forest α 0 true)) → motive_2 0 true head → motive_3 tail → motive_3 (head :: tail)) →
+    {a : Nat} → (t : Tree α a) → motive_1 a t
+IdealAudit.Forest.rec.{u} {α : Type} {motive_1 : (a : Nat) → Tree α a → Sort u}
+  {motive_2 : (a : Nat) → (a_1 : Bool) → Forest α a a_1 → Sort u} {motive_3 : List (Forest α 0 true) → Sort u}
+  (leaf : (a : α) → motive_1 0 (Tree.leaf a))
+  (node : (n : Nat) → (a : List (Forest α 0 true)) → motive_3 a → motive_1 (n + 1) (Tree.node n a))
+  (empty : motive_2 0 false Forest.empty)
+  (cons : {n : Nat} → (a : Tree α n) → motive_1 n a → motive_2 n true (Forest.cons a)) (nil : motive_3 []) :
+  ((head : Forest α 0 true) →
+      (tail : List (Forest α 0 true)) → motive_2 0 true head → motive_3 tail → motive_3 (head :: tail)) →
+    {a : Nat} → {a✝ : Bool} → (t : Forest α a a✝) → motive_2 a a✝ t
+IdealAudit.Tree.rec_1.{u} {α : Type} {motive_1 : (a : Nat) → Tree α a → Sort u}
+  {motive_2 : (a : Nat) → (a_1 : Bool) → Forest α a a_1 → Sort u} {motive_3 : List (Forest α 0 true) → Sort u}
+  (leaf : (a : α) → motive_1 0 (Tree.leaf a))
+  (node : (n : Nat) → (a : List (Forest α 0 true)) → motive_3 a → motive_1 (n + 1) (Tree.node n a))
+  (empty : motive_2 0 false Forest.empty)
+  (cons : {n : Nat} → (a : Tree α n) → motive_1 n a → motive_2 n true (Forest.cons a)) (nil : motive_3 []) :
+  ((head : Forest α 0 true) →
+      (tail : List (Forest α 0 true)) → motive_2 0 true head → motive_3 tail → motive_3 (head :: tail)) →
+    (t : List (Forest α 0 true)) → motive_3 t
+IdealAudit.ProofBox.rec.{u} {α : Type} {P : α → Prop} {x : α} {motive : ProofBox α P x → Sort u}
+  (mk : (a : True) → (a_1 : P x) → motive ⋯) (t : ProofBox α P x) : motive t
+[exit 0]
+
+$ lean docs/evidence/lean-source-calculus-20261218/Projection.lean
+def IdealAudit.get : {n : Nat} → Indexed n → Bool :=
+fun {n} x => x.2
+[exit 0]
+
+$ lean docs/evidence/lean-source-calculus-20261218/HiddenIndex.lean
+IdealAudit.Hidden.rec {motive : (a : Nat) → Hidden a → Prop} (mk : ∀ (n : Nat), motive (n + 1) ⋯) {a✝ : Nat}
+  (t : Hidden a✝) : motive a✝ t
+docs/evidence/lean-source-calculus-20261218/HiddenIndex.lean:8:26: error: Type mismatch
+  Nat
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  Prop
+of sort `Type`
+[exit 1]
+
+$ lean docs/evidence/lean-source-calculus-20261218/LocalParameter.lean
+docs/evidence/lean-source-calculus-20261218/LocalParameter.lean:5:2: error: (kernel) invalid nested inductive datatype 'List', nested inductive datatypes parameters cannot contain local variables.
+[exit 1]
+
+$ lean docs/evidence/lean-source-calculus-20261218/ProofProjection.lean
+docs/evidence/lean-source-calculus-20261218/ProofProjection.lean:10:4: error: (kernel) invalid projection
+  x.1
+[exit 1]
+
+$ lean lean/test/spec_audit/coverage_scope/Positive.lean
+CoverageScope.ONat.rec.{u} {motive_1 : ONat → Sort u} {motive_2 : Option ONat → Sort u}
+  (mk : (a : Option ONat) → motive_2 a → motive_1 (ONat.mk a)) (none : motive_2 none)
+  (some : (val : ONat) → motive_1 val → motive_2 (some val)) (t : ONat) : motive_1 t
+CoverageScope.DoubleRose.rec.{u} {motive_1 : DoubleRose → Sort u} {motive_2 : List (List DoubleRose) → Sort u}
+  {motive_3 : List DoubleRose → Sort u}
+  (node : (a : List (List DoubleRose)) → motive_2 a → motive_1 (DoubleRose.node a)) (nil : motive_2 [])
+  (cons :
+    (head : List DoubleRose) →
+      (tail : List (List DoubleRose)) → motive_3 head → motive_2 tail → motive_2 (head :: tail)) :
+  motive_3 [] →
+    ((head : DoubleRose) → (tail : List DoubleRose) → motive_1 head → motive_3 tail → motive_3 (head :: tail)) →
+      (t : DoubleRose) → motive_1 t
+CoverageScope.Tree.rec.{u} {α : Type} {motive_1 : Tree α → Sort u} {motive_2 : Forest α → Sort u}
+  (node : (a : α) → (a_1 : Forest α) → motive_2 a_1 → motive_1 (Tree.node a a_1)) (nil : motive_2 Forest.nil)
+  (cons : (a : Tree α) → (a_1 : Forest α) → motive_1 a → motive_2 a_1 → motive_2 (Forest.cons a a_1)) (t : Tree α) :
+  motive_1 t
+CoverageScope.Forest.rec.{u} {α : Type} {motive_1 : Tree α → Sort u} {motive_2 : Forest α → Sort u}
+  (node : (a : α) → (a_1 : Forest α) → motive_2 a_1 → motive_1 (Tree.node a a_1)) (nil : motive_2 Forest.nil)
+  (cons : (a : Tree α) → (a_1 : Forest α) → motive_1 a → motive_2 a_1 → motive_2 (Forest.cons a a_1)) (t : Forest α) :
+  motive_2 t
+CoverageScope.At.rec.{u} {α : Type} {motive_1 : (a : Nat) → At α a → Sort u}
+  {motive_2 : (a : Nat) → (a_1 : Bool) → Edge α a a_1 → Sort u} (base : (a : α) → motive_1 0 (At.base a))
+  (step : {n : Nat} → (a : Edge α n true) → motive_2 n true a → motive_1 (n + 1) (At.step a))
+  (back : {n : Nat} → (a : At α n) → motive_1 n a → motive_2 n true (Edge.back a)) {a✝ : Nat} (t : At α a✝) :
+  motive_1 a✝ t
+CoverageScope.Edge.rec.{u} {α : Type} {motive_1 : (a : Nat) → At α a → Sort u}
+  {motive_2 : (a : Nat) → (a_1 : Bool) → Edge α a a_1 → Sort u} (base : (a : α) → motive_1 0 (At.base a))
+  (step : {n : Nat} → (a : Edge α n true) → motive_2 n true a → motive_1 (n + 1) (At.step a))
+  (back : {n : Nat} → (a : At α n) → motive_1 n a → motive_2 n true (Edge.back a)) {a✝ : Nat} {a✝¹ : Bool}
+  (t : Edge α a✝ a✝¹) : motive_2 a✝ a✝¹ t
+CoverageScope.Token.rec.{u} {motive : (a : Nat) → Token a → Sort u} (mk : (n : Nat) → motive n ⋯) {a✝ : Nat}
+  (t : Token a✝) : motive a✝ t
+CoverageScope.GoodRose.rec.{u} {motive_1 : GoodRose → Sort u} {motive_2 : List GoodRose → Sort u}
+  (node : (children : List GoodRose) → (label : Nat) → motive_2 children → motive_1 (GoodRose.node children label))
+  (nil : motive_2 [])
+  (cons : (head : GoodRose) → (tail : List GoodRose) → motive_1 head → motive_2 tail → motive_2 (head :: tail))
+  (t : GoodRose) : motive_1 t
+CoverageScope.OrdinaryBox.rec.{u} {motive : OrdinaryBox → Sort u} (mk : (a : Nonempty Nat) → motive (OrdinaryBox.mk a))
+  (t : OrdinaryBox) : motive t
+[exit 0]
+
+$ lean lean/test/spec_audit/coverage_scope/NegativeArrow.lean
+lean/test/spec_audit/coverage_scope/NegativeArrow.lean:2:0: error: (kernel) arg #1 of 'NegativeArrow.mk' has a non positive occurrence of the datatypes being declared
+[exit 1]
+
+$ lean lean/test/spec_audit/coverage_scope/DoubleNegative.lean
+lean/test/spec_audit/coverage_scope/DoubleNegative.lean:2:0: error: (kernel) arg #1 of 'DoubleNegative.mk' has a non positive occurrence of the datatypes being declared
+[exit 1]
+
+$ lean lean/test/spec_audit/coverage_scope/NegativeContainer.lean
+lean/test/spec_audit/coverage_scope/NegativeContainer.lean:4:0: error: (kernel) arg #1 of '_nested.Contra_1.mk' has a non positive occurrence of the datatypes being declared
+[exit 1]
+
+$ lean lean/test/spec_audit/coverage_scope/UnknownOperator.lean
+lean/test/spec_audit/coverage_scope/UnknownOperator.lean:2:0: error: (kernel) arg #2 of 'UnknownOperator.mk' contains a non valid occurrence of the datatypes being declared
+[exit 1]
+
+$ lean lean/test/spec_audit/coverage_scope/U4Negative.lean
+lean/test/spec_audit/coverage_scope/U4Negative.lean:2:0: error: (kernel) invalid nested inductive datatype 'Eq', nested inductive datatypes parameters cannot contain local variables.
+[exit 1]
+
+$ lean lean/test/spec_audit/coverage_scope/Q1Negative.lean
+lean/test/spec_audit/coverage_scope/Q1Negative.lean:2:0: error: (kernel) mutually inductive types must live in the same universe
+[exit 1]
+
+$ lean lean/test/spec_audit/guard_examples/Positive.lean
+GuardExamples.Single.rec.{u} {P : Prop} {motive : Single P → Sort u} (mk : (a : P) → motive ⋯) (t : Single P) : motive t
+GuardExamples.EqLike.rec.{u_1, u} {α : Sort u} {a : α} {motive : (a_1 : α) → EqLike α a a_1 → Sort u_1}
+  (refl : motive a ⋯) {a✝ : α} (t : EqLike α a a✝) : motive a✝ t
+GuardExamples.UnitProof.rec.{u} {motive : UnitProof → Sort u} (mk : (a : True) → motive ⋯) (t : UnitProof) : motive t
+GuardExamples.AppliedProof.rec.{u} {α : Type} {P : α → Prop} {a : α} {motive : AppliedProof α P a → Sort u}
+  (mk : (a_1 : P a) → motive ⋯) (t : AppliedProof α P a) : motive t
+GuardExamples.Expr.rec.{u} {motive_1 : Expr → Sort u} {motive_2 : Decl → Sort u} (atom : motive_1 Expr.atom)
+  (bind : (a : Decl) → motive_2 a → motive_1 (Expr.bind a)) (value : (a : Expr) → motive_1 a → motive_2 (Decl.value a))
+  (t : Expr) : motive_1 t
+GuardExamples.Decl.rec.{u} {motive_1 : Expr → Sort u} {motive_2 : Decl → Sort u} (atom : motive_1 Expr.atom)
+  (bind : (a : Decl) → motive_2 a → motive_1 (Expr.bind a)) (value : (a : Expr) → motive_1 a → motive_2 (Decl.value a))
+  (t : Decl) : motive_2 t
+GuardExamples.Branch.rec.{u} {motive : Branch → Sort u} (leaf : motive Branch.leaf)
+  (node : (a : Nat → Branch) → ((a_1 : Nat) → motive (a a_1)) → motive (Branch.node a)) (t : Branch) : motive t
+GuardExamples.FunctionalRose.rec.{u} {motive_1 : FunctionalRose → Sort u} {motive_2 : List FunctionalRose → Sort u}
+  (node : (a : Nat → List FunctionalRose) → ((a_1 : Nat) → motive_2 (a a_1)) → motive_1 (FunctionalRose.node a))
+  (nil : motive_2 [])
+  (cons :
+    (head : FunctionalRose) → (tail : List FunctionalRose) → motive_1 head → motive_2 tail → motive_2 (head :: tail))
+  (t : FunctionalRose) : motive_1 t
+GuardExamples.FunctionList.rec.{u} {motive_1 : FunctionList → Sort u} {motive_2 : List (Nat → FunctionList) → Sort u}
+  (node : (a : List (Nat → FunctionList)) → motive_2 a → motive_1 (FunctionList.node a)) (nil : motive_2 [])
+  (cons :
+    (head : Nat → FunctionList) →
+      (tail : List (Nat → FunctionList)) → ((a : Nat) → motive_1 (head a)) → motive_2 tail → motive_2 (head :: tail))
+  (t : FunctionList) : motive_1 t
+[exit 0]
+
+$ lean lean/test/spec_audit/guard_examples/NonemptyLarge.lean
+lean/test/spec_audit/guard_examples/NonemptyLarge.lean:6:28: error: Type mismatch
+  Nat
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  Prop
+of sort `Type`
+[exit 1]
+
+$ lean lean/test/spec_audit/guard_examples/TwoConstructorLarge.lean
+lean/test/spec_audit/guard_examples/TwoConstructorLarge.lean:9:27: error: Type mismatch
+  Nat
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  Prop
+of sort `Type`
+[exit 1]
+
+$ lean docs/evidence/mutual-restoration-20261212/Discovery.lean
+Discovery.Mixed.rec.{u_1, u} {α : Type u} {motive_1 : Mixed α → Sort u_1} {motive_2 : Option (Mixed α) → Sort u_1}
+  {motive_3 : List (List (Mixed α)) → Sort u_1} {motive_4 : Layer (Mixed α) → Sort u_1}
+  {motive_5 : Left (Mixed α) → Sort u_1} {motive_6 : Right (Mixed α) → Sort u_1} {motive_7 : List (Mixed α) → Sort u_1}
+  (node :
+    (a : List α) →
+      (a_1 : Option (Mixed α)) →
+        (a_2 : List (List (Mixed α))) →
+          (a_3 : Layer (Mixed α)) →
+            (a_4 : Left (Mixed α)) →
+              motive_2 a_1 → motive_3 a_2 → motive_4 a_3 → motive_5 a_4 → motive_1 (Mixed.node a a_1 a_2 a_3 a_4))
+  (none : motive_2 none) (some : (val : Mixed α) → motive_1 val → motive_2 (some val)) (nil : motive_3 [])
+  (cons :
+    (head : List (Mixed α)) → (tail : List (List (Mixed α))) → motive_7 head → motive_3 tail → motive_3 (head :: tail))
+  (fork : (a : Mixed α) → (a_1 : Layer (Mixed α)) → motive_1 a → motive_4 a_1 → motive_4 (Layer.fork a a_1))
+  (stop : motive_4 Layer.stop)
+  (left : (a : Mixed α) → (a_1 : Right (Mixed α)) → motive_1 a → motive_6 a_1 → motive_5 (Left.left a a_1))
+  (right : (a : Left (Mixed α)) → motive_5 a → motive_6 (Right.right a)) :
+  motive_6 Right.stop →
+    motive_7 [] →
+      ((head : Mixed α) → (tail : List (Mixed α)) → motive_1 head → motive_7 tail → motive_7 (head :: tail)) →
+        (t : Mixed α) → motive_1 t
+Discovery.Mixed.rec_1.{u_1, u} {α : Type u} {motive_1 : Mixed α → Sort u_1} {motive_2 : Option (Mixed α) → Sort u_1}
+  {motive_3 : List (List (Mixed α)) → Sort u_1} {motive_4 : Layer (Mixed α) → Sort u_1}
+  {motive_5 : Left (Mixed α) → Sort u_1} {motive_6 : Right (Mixed α) → Sort u_1} {motive_7 : List (Mixed α) → Sort u_1}
+  (node :
+    (a : List α) →
+      (a_1 : Option (Mixed α)) →
+        (a_2 : List (List (Mixed α))) →
+          (a_3 : Layer (Mixed α)) →
+            (a_4 : Left (Mixed α)) →
+              motive_2 a_1 → motive_3 a_2 → motive_4 a_3 → motive_5 a_4 → motive_1 (Mixed.node a a_1 a_2 a_3 a_4))
+  (none : motive_2 none) (some : (val : Mixed α) → motive_1 val → motive_2 (some val)) (nil : motive_3 [])
+  (cons :
+    (head : List (Mixed α)) → (tail : List (List (Mixed α))) → motive_7 head → motive_3 tail → motive_3 (head :: tail))
+  (fork : (a : Mixed α) → (a_1 : Layer (Mixed α)) → motive_1 a → motive_4 a_1 → motive_4 (Layer.fork a a_1))
+  (stop : motive_4 Layer.stop)
+  (left : (a : Mixed α) → (a_1 : Right (Mixed α)) → motive_1 a → motive_6 a_1 → motive_5 (Left.left a a_1))
+  (right : (a : Left (Mixed α)) → motive_5 a → motive_6 (Right.right a)) :
+  motive_6 Right.stop →
+    motive_7 [] →
+      ((head : Mixed α) → (tail : List (Mixed α)) → motive_1 head → motive_7 tail → motive_7 (head :: tail)) →
+        (t : Option (Mixed α)) → motive_2 t
+Discovery.Mixed.rec_2.{u_1, u} {α : Type u} {motive_1 : Mixed α → Sort u_1} {motive_2 : Option (Mixed α) → Sort u_1}
+  {motive_3 : List (List (Mixed α)) → Sort u_1} {motive_4 : Layer (Mixed α) → Sort u_1}
+  {motive_5 : Left (Mixed α) → Sort u_1} {motive_6 : Right (Mixed α) → Sort u_1} {motive_7 : List (Mixed α) → Sort u_1}
+  (node :
+    (a : List α) →
+      (a_1 : Option (Mixed α)) →
+        (a_2 : List (List (Mixed α))) →
+          (a_3 : Layer (Mixed α)) →
+            (a_4 : Left (Mixed α)) →
+              motive_2 a_1 → motive_3 a_2 → motive_4 a_3 → motive_5 a_4 → motive_1 (Mixed.node a a_1 a_2 a_3 a_4))
+  (none : motive_2 none) (some : (val : Mixed α) → motive_1 val → motive_2 (some val)) (nil : motive_3 [])
+  (cons :
+    (head : List (Mixed α)) → (tail : List (List (Mixed α))) → motive_7 head → motive_3 tail → motive_3 (head :: tail))
+  (fork : (a : Mixed α) → (a_1 : Layer (Mixed α)) → motive_1 a → motive_4 a_1 → motive_4 (Layer.fork a a_1))
+  (stop : motive_4 Layer.stop)
+  (left : (a : Mixed α) → (a_1 : Right (Mixed α)) → motive_1 a → motive_6 a_1 → motive_5 (Left.left a a_1))
+  (right : (a : Left (Mixed α)) → motive_5 a → motive_6 (Right.right a)) :
+  motive_6 Right.stop →
+    motive_7 [] →
+      ((head : Mixed α) → (tail : List (Mixed α)) → motive_1 head → motive_7 tail → motive_7 (head :: tail)) →
+        (t : List (List (Mixed α))) → motive_3 t
+Discovery.Mixed.rec_3.{u_1, u} {α : Type u} {motive_1 : Mixed α → Sort u_1} {motive_2 : Option (Mixed α) → Sort u_1}
+  {motive_3 : List (List (Mixed α)) → Sort u_1} {motive_4 : Layer (Mixed α) → Sort u_1}
+  {motive_5 : Left (Mixed α) → Sort u_1} {motive_6 : Right (Mixed α) → Sort u_1} {motive_7 : List (Mixed α) → Sort u_1}
+  (node :
+    (a : List α) →
+      (a_1 : Option (Mixed α)) →
+        (a_2 : List (List (Mixed α))) →
+          (a_3 : Layer (Mixed α)) →
+            (a_4 : Left (Mixed α)) →
+              motive_2 a_1 → motive_3 a_2 → motive_4 a_3 → motive_5 a_4 → motive_1 (Mixed.node a a_1 a_2 a_3 a_4))
+  (none : motive_2 none) (some : (val : Mixed α) → motive_1 val → motive_2 (some val)) (nil : motive_3 [])
+  (cons :
+    (head : List (Mixed α)) → (tail : List (List (Mixed α))) → motive_7 head → motive_3 tail → motive_3 (head :: tail))
+  (fork : (a : Mixed α) → (a_1 : Layer (Mixed α)) → motive_1 a → motive_4 a_1 → motive_4 (Layer.fork a a_1))
+  (stop : motive_4 Layer.stop)
+  (left : (a : Mixed α) → (a_1 : Right (Mixed α)) → motive_1 a → motive_6 a_1 → motive_5 (Left.left a a_1))
+  (right : (a : Left (Mixed α)) → motive_5 a → motive_6 (Right.right a)) :
+  motive_6 Right.stop →
+    motive_7 [] →
+      ((head : Mixed α) → (tail : List (Mixed α)) → motive_1 head → motive_7 tail → motive_7 (head :: tail)) →
+        (t : Layer (Mixed α)) → motive_4 t
+Discovery.Mixed.rec_4.{u_1, u} {α : Type u} {motive_1 : Mixed α → Sort u_1} {motive_2 : Option (Mixed α) → Sort u_1}
+  {motive_3 : List (List (Mixed α)) → Sort u_1} {motive_4 : Layer (Mixed α) → Sort u_1}
+  {motive_5 : Left (Mixed α) → Sort u_1} {motive_6 : Right (Mixed α) → Sort u_1} {motive_7 : List (Mixed α) → Sort u_1}
+  (node :
+    (a : List α) →
+      (a_1 : Option (Mixed α)) →
+        (a_2 : List (List (Mixed α))) →
+          (a_3 : Layer (Mixed α)) →
+            (a_4 : Left (Mixed α)) →
+              motive_2 a_1 → motive_3 a_2 → motive_4 a_3 → motive_5 a_4 → motive_1 (Mixed.node a a_1 a_2 a_3 a_4))
+  (none : motive_2 none) (some : (val : Mixed α) → motive_1 val → motive_2 (some val)) (nil : motive_3 [])
+  (cons :
+    (head : List (Mixed α)) → (tail : List (List (Mixed α))) → motive_7 head → motive_3 tail → motive_3 (head :: tail))
+  (fork : (a : Mixed α) → (a_1 : Layer (Mixed α)) → motive_1 a → motive_4 a_1 → motive_4 (Layer.fork a a_1))
+  (stop : motive_4 Layer.stop)
+  (left : (a : Mixed α) → (a_1 : Right (Mixed α)) → motive_1 a → motive_6 a_1 → motive_5 (Left.left a a_1))
+  (right : (a : Left (Mixed α)) → motive_5 a → motive_6 (Right.right a)) :
+  motive_6 Right.stop →
+    motive_7 [] →
+      ((head : Mixed α) → (tail : List (Mixed α)) → motive_1 head → motive_7 tail → motive_7 (head :: tail)) →
+        (t : Left (Mixed α)) → motive_5 t
+Discovery.Mixed.rec_5.{u_1, u} {α : Type u} {motive_1 : Mixed α → Sort u_1} {motive_2 : Option (Mixed α) → Sort u_1}
+  {motive_3 : List (List (Mixed α)) → Sort u_1} {motive_4 : Layer (Mixed α) → Sort u_1}
+  {motive_5 : Left (Mixed α) → Sort u_1} {motive_6 : Right (Mixed α) → Sort u_1} {motive_7 : List (Mixed α) → Sort u_1}
+  (node :
+    (a : List α) →
+      (a_1 : Option (Mixed α)) →
+        (a_2 : List (List (Mixed α))) →
+          (a_3 : Layer (Mixed α)) →
+            (a_4 : Left (Mixed α)) →
+              motive_2 a_1 → motive_3 a_2 → motive_4 a_3 → motive_5 a_4 → motive_1 (Mixed.node a a_1 a_2 a_3 a_4))
+  (none : motive_2 none) (some : (val : Mixed α) → motive_1 val → motive_2 (some val)) (nil : motive_3 [])
+  (cons :
+    (head : List (Mixed α)) → (tail : List (List (Mixed α))) → motive_7 head → motive_3 tail → motive_3 (head :: tail))
+  (fork : (a : Mixed α) → (a_1 : Layer (Mixed α)) → motive_1 a → motive_4 a_1 → motive_4 (Layer.fork a a_1))
+  (stop : motive_4 Layer.stop)
+  (left : (a : Mixed α) → (a_1 : Right (Mixed α)) → motive_1 a → motive_6 a_1 → motive_5 (Left.left a a_1))
+  (right : (a : Left (Mixed α)) → motive_5 a → motive_6 (Right.right a)) :
+  motive_6 Right.stop →
+    motive_7 [] →
+      ((head : Mixed α) → (tail : List (Mixed α)) → motive_1 head → motive_7 tail → motive_7 (head :: tail)) →
+        (t : Right (Mixed α)) → motive_6 t
+Discovery.Mixed.rec_6.{u_1, u} {α : Type u} {motive_1 : Mixed α → Sort u_1} {motive_2 : Option (Mixed α) → Sort u_1}
+  {motive_3 : List (List (Mixed α)) → Sort u_1} {motive_4 : Layer (Mixed α) → Sort u_1}
+  {motive_5 : Left (Mixed α) → Sort u_1} {motive_6 : Right (Mixed α) → Sort u_1} {motive_7 : List (Mixed α) → Sort u_1}
+  (node :
+    (a : List α) →
+      (a_1 : Option (Mixed α)) →
+        (a_2 : List (List (Mixed α))) →
+          (a_3 : Layer (Mixed α)) →
+            (a_4 : Left (Mixed α)) →
+              motive_2 a_1 → motive_3 a_2 → motive_4 a_3 → motive_5 a_4 → motive_1 (Mixed.node a a_1 a_2 a_3 a_4))
+  (none : motive_2 none) (some : (val : Mixed α) → motive_1 val → motive_2 (some val)) (nil : motive_3 [])
+  (cons :
+    (head : List (Mixed α)) → (tail : List (List (Mixed α))) → motive_7 head → motive_3 tail → motive_3 (head :: tail))
+  (fork : (a : Mixed α) → (a_1 : Layer (Mixed α)) → motive_1 a → motive_4 a_1 → motive_4 (Layer.fork a a_1))
+  (stop : motive_4 Layer.stop)
+  (left : (a : Mixed α) → (a_1 : Right (Mixed α)) → motive_1 a → motive_6 a_1 → motive_5 (Left.left a a_1))
+  (right : (a : Left (Mixed α)) → motive_5 a → motive_6 (Right.right a)) :
+  motive_6 Right.stop →
+    motive_7 [] →
+      ((head : Mixed α) → (tail : List (Mixed α)) → motive_1 head → motive_7 tail → motive_7 (head :: tail)) →
+        (t : List (Mixed α)) → motive_7 t
+Discovery.Shared.rec.{u} {α : Type} {motive_1 : (a : Bool) → Shared α a → Sort u}
+  {motive_2 : List (Shared α true) → Sort u} {motive_3 : List (Shared α (aliasIndex true)) → Sort u}
+  (leaf : (a : α) → motive_1 true (Shared.leaf a))
+  (pair :
+    (a : List (Shared α true)) →
+      (a_1 : List (Shared α (aliasIndex true))) →
+        (a_2 : List (Shared α true)) →
+          motive_2 a → motive_3 a_1 → motive_2 a_2 → motive_1 false (Shared.pair a a_1 a_2))
+  (nil : motive_2 [])
+  (cons :
+    (head : Shared α true) →
+      (tail : List (Shared α true)) → motive_1 true head → motive_2 tail → motive_2 (head :: tail)) :
+  motive_3 [] →
+    ((head : Shared α (aliasIndex true)) →
+        (tail : List (Shared α (aliasIndex true))) →
+          motive_1 (aliasIndex true) head → motive_3 tail → motive_3 (head :: tail)) →
+      {a : Bool} → (t : Shared α a) → motive_1 a t
+Discovery.Shared.rec_1.{u} {α : Type} {motive_1 : (a : Bool) → Shared α a → Sort u}
+  {motive_2 : List (Shared α true) → Sort u} {motive_3 : List (Shared α (aliasIndex true)) → Sort u}
+  (leaf : (a : α) → motive_1 true (Shared.leaf a))
+  (pair :
+    (a : List (Shared α true)) →
+      (a_1 : List (Shared α (aliasIndex true))) →
+        (a_2 : List (Shared α true)) →
+          motive_2 a → motive_3 a_1 → motive_2 a_2 → motive_1 false (Shared.pair a a_1 a_2))
+  (nil : motive_2 [])
+  (cons :
+    (head : Shared α true) →
+      (tail : List (Shared α true)) → motive_1 true head → motive_2 tail → motive_2 (head :: tail)) :
+  motive_3 [] →
+    ((head : Shared α (aliasIndex true)) →
+        (tail : List (Shared α (aliasIndex true))) →
+          motive_1 (aliasIndex true) head → motive_3 tail → motive_3 (head :: tail)) →
+      (t : List (Shared α true)) → motive_2 t
+Discovery.Shared.rec_2.{u} {α : Type} {motive_1 : (a : Bool) → Shared α a → Sort u}
+  {motive_2 : List (Shared α true) → Sort u} {motive_3 : List (Shared α (aliasIndex true)) → Sort u}
+  (leaf : (a : α) → motive_1 true (Shared.leaf a))
+  (pair :
+    (a : List (Shared α true)) →
+      (a_1 : List (Shared α (aliasIndex true))) →
+        (a_2 : List (Shared α true)) →
+          motive_2 a → motive_3 a_1 → motive_2 a_2 → motive_1 false (Shared.pair a a_1 a_2))
+  (nil : motive_2 [])
+  (cons :
+    (head : Shared α true) →
+      (tail : List (Shared α true)) → motive_1 true head → motive_2 tail → motive_2 (head :: tail)) :
+  motive_3 [] →
+    ((head : Shared α (aliasIndex true)) →
+        (tail : List (Shared α (aliasIndex true))) →
+          motive_1 (aliasIndex true) head → motive_3 tail → motive_3 (head :: tail)) →
+      (t : List (Shared α (aliasIndex true))) → motive_3 t
+'Discovery.separate' does not depend on any axioms
+'Discovery.separate_cons' does not depend on any axioms
+[exit 0]
+
+$ lean docs/evidence/mutual-frontier-20261213/Frontier.lean
+Frontier.Wrapper originals=1 auxiliary=1 positions=2
+  Frontier.Wrapper.rec motives=2 methods=4 rules=2
+  Frontier.Wrapper.rec_1 motives=2 methods=4 rules=2
+Frontier.Composite originals=1 auxiliary=6 positions=7
+  Frontier.Composite.rec motives=7 methods=10 rules=1
+  Frontier.Composite.rec_1 motives=7 methods=10 rules=2
+  Frontier.Composite.rec_2 motives=7 methods=10 rules=1
+  Frontier.Composite.rec_3 motives=7 methods=10 rules=2
+  Frontier.Composite.rec_4 motives=7 methods=10 rules=0
+  Frontier.Composite.rec_5 motives=7 methods=10 rules=2
+  Frontier.Composite.rec_6 motives=7 methods=10 rules=2
+Frontier.Deep originals=1 auxiliary=4 positions=5
+  Frontier.Deep.rec motives=5 methods=9 rules=1
+  Frontier.Deep.rec_1 motives=5 methods=9 rules=2
+  Frontier.Deep.rec_2 motives=5 methods=9 rules=2
+  Frontier.Deep.rec_3 motives=5 methods=9 rules=2
+  Frontier.Deep.rec_4 motives=5 methods=9 rules=2
+Frontier.Shared originals=1 auxiliary=2 positions=3
+  Frontier.Shared.rec motives=3 methods=5 rules=1
+  Frontier.Shared.rec_1 motives=3 methods=5 rules=2
+  Frontier.Shared.rec_2 motives=3 methods=5 rules=2
+Frontier.Tree originals=2 auxiliary=1 positions=3
+  Frontier.Tree.rec motives=3 methods=4 rules=1
+  Frontier.Forest.rec motives=3 methods=4 rules=1
+  Frontier.Tree.rec_1 motives=3 methods=4 rules=2
+Frontier.Composite.rec.{u} {motive_1 : Composite → Sort u} {motive_2 : Wrapper Composite → Sort u}
+  {motive_3 : Left Composite → Sort u} {motive_4 : Right Composite → Sort u} {motive_5 : VoidFamily Composite → Sort u}
+  {motive_6 : Option Composite → Sort u} {motive_7 : List (Wrapper Composite) → Sort u}
+  (make :
+    (a : List Nat) →
+      (a_1 : Wrapper Composite) →
+        (a_2 : Nat → Right Composite) →
+          (a_3 : VoidFamily Composite) →
+            motive_2 a_1 → ((a : Nat) → motive_4 (a_2 a)) → motive_5 a_3 → motive_1 (Composite.make a a_1 a_2 a_3))
+  (empty : motive_2 Wrapper.empty)
+  (node :
+    (a : Option Composite) →
+      (a_1 : List (Wrapper Composite)) → motive_6 a → motive_7 a_1 → motive_2 (Wrapper.node a a_1))
+  (item : (a : Composite) → (a_1 : Right Composite) → motive_1 a → motive_4 a_1 → motive_3 (Left.item a a_1))
+  (finish : motive_4 Right.finish) (turn : (a : Left Composite) → motive_3 a → motive_4 (Right.turn a))
+  (none : motive_6 none) (some : (val : Composite) → motive_1 val → motive_6 (some val)) (nil : motive_7 [])
+  (cons :
+    (head : Wrapper Composite) →
+      (tail : List (Wrapper Composite)) → motive_2 head → motive_7 tail → motive_7 (head :: tail))
+  (t : Composite) : motive_1 t
+Frontier.Shared.rec.{u} {motive_1 : (a : Bool) → Shared a → Sort u} {motive_2 : List (Shared true) → Sort u}
+  {motive_3 : List (Shared (aliasIndex true)) → Sort u}
+  (branch :
+    (a : List (Shared true)) →
+      (a_1 : List (Shared (aliasIndex true))) →
+        (a_2 : List (Shared true)) →
+          motive_2 a → motive_3 a_1 → motive_2 a_2 → motive_1 false (Shared.branch a a_1 a_2))
+  (nil : motive_2 [])
+  (cons :
+    (head : Shared true) → (tail : List (Shared true)) → motive_1 true head → motive_2 tail → motive_2 (head :: tail)) :
+  motive_3 [] →
+    ((head : Shared (aliasIndex true)) →
+        (tail : List (Shared (aliasIndex true))) →
+          motive_1 (aliasIndex true) head → motive_3 tail → motive_3 (head :: tail)) →
+      {a : Bool} → (t : Shared a) → motive_1 a t
+Frontier.Tree.rec.{u} {motive_1 : Tree → Sort u} {motive_2 : Forest → Sort u} {motive_3 : List Forest → Sort u}
+  (node : (a : List Forest) → motive_3 a → motive_1 (Tree.node a))
+  (tree : (a : Tree) → motive_1 a → motive_2 (Forest.tree a)) (nil : motive_3 [])
+  (cons : (head : Forest) → (tail : List Forest) → motive_2 head → motive_3 tail → motive_3 (head :: tail)) (t : Tree) :
+  motive_1 t
+[exit 0]
